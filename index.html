@@ -3,130 +3,422 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Washer & Dryer Rental Signup</title>
-
+    <title>Schmidt's Home Improvement | Cañon City, CO</title>
     <style>
-        *{
-            box-sizing:border-box;
+        /* Color Palette & Base Styles */
+        :root {
+            --primary-orange: #FF6B00;
+            --primary-hover: #E05E00;
+            --dark-gray: #2C3E50;
+            --light-bg: #F8F9FA;
+            --white: #FFFFFF;
+            --text-dark: #333333;
         }
 
-        body{
-            font-family:Arial, sans-serif;
-            background:#f4f4f4;
-            max-width:600px;
-            margin:50px auto;
-            padding:20px;
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            scroll-behavior: smooth;
         }
 
-        h1{
-            text-align:center;
-            color:#222;
+        body {
+            background-color: var(--white);
+            color: var(--text-dark);
+            line-height: 1.6;
         }
 
-        p{
-            text-align:center;
-            color:#555;
+        /* Header & Navigation */
+        header {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 1rem 5%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
 
-        .box{
-            background:white;
-            padding:25px;
-            border-radius:10px;
-            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--white);
         }
 
-        input,
-        select,
-        textarea{
-            width:100%;
-            padding:12px;
-            margin:10px 0;
-            border:1px solid #ccc;
-            border-radius:5px;
-            font-size:16px;
+        .logo span {
+            color: var(--primary-orange);
         }
 
-        button{
-            width:100%;
-            padding:15px;
-            background:#22c55e;
-            color:white;
-            border:none;
-            border-radius:5px;
-            font-size:18px;
-            font-weight:bold;
-            cursor:pointer;
+        nav a {
+            color: var(--white);
+            text-decoration: none;
+            margin-left: 20px;
+            font-weight: 500;
+            transition: color 0.3s ease;
         }
 
-        button:hover{
-            background:#16a34a;
+        nav a:hover {
+            color: var(--primary-orange);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2C3E50 0%, #1A252F 100%);
+            color: var(--white);
+            padding: 100px 5%;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            animation: fadeInDown 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            color: #BDC3C7;
+        }
+
+        /* Interactive Hammer Button & Animation */
+        .btn-hammer {
+            display: inline-flex;
+            align-items: center;
+            background-color: var(--primary-orange);
+            color: var(--white);
+            text-decoration: none;
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.3s ease, transform 0.2s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 0, 0.4);
+        }
+
+        .btn-hammer:hover {
+            background-color: var(--primary-hover);
+            transform: translateY(-2px);
+        }
+
+        .hammer-icon {
+            display: inline-block;
+            margin-right: 10px;
+            font-style: normal;
+        }
+
+        /* Pounding Animation trigger on button hover */
+        .btn-hammer:hover .hammer-icon {
+            animation: pound 0.3s infinite alternate ease-in-out;
+        }
+
+        @keyframes pound {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(-45deg); }
+        }
+
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Services Cards with Hover Pop Effect */
+        .services {
+            padding: 80px 5%;
+            background-color: var(--light-bg);
+            text-align: center;
+        }
+
+        .services h2 {
+            font-size: 2.5rem;
+            margin-bottom: 40px;
+            color: var(--dark-gray);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .service-card {
+            background: var(--white);
+            padding: 40px 30px;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            border-top: 5px solid var(--dark-gray);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            border-top-color: var(--primary-orange);
+        }
+
+        .service-card h3 {
+            margin-bottom: 15px;
+            color: var(--dark-gray);
+        }
+
+        /* About Us Section */
+        .about {
+            padding: 80px 5%;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .about h2 {
+            font-size: 2.5rem;
+            margin-bottom: 25px;
+            color: var(--dark-gray);
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            color: #555;
+        }
+
+        /* Gallery/Projects Placeholder Section */
+        .gallery-placeholder {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 60px 5%;
+            text-align: center;
+        }
+
+        .gallery-box {
+            border: 2px dashed rgba(255,255,255,0.3);
+            padding: 50px;
+            border-radius: 8px;
+            max-width: 600px;
+            margin: 20px auto 0;
+            background: rgba(255,255,255,0.02);
+        }
+
+        .gallery-box h3 {
+            color: var(--primary-orange);
+            margin-bottom: 10px;
+        }
+
+        /* Consultation Sign-Up Sheet */
+        .signup-section {
+            padding: 80px 5%;
+            background-color: var(--light-bg);
+        }
+
+        .form-container {
+            background: var(--white);
+            max-width: 650px;
+            margin: 0 auto;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+        }
+
+        .form-container h2 {
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--dark-gray);
+        }
+
+        .form-container p {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #777;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--dark-gray);
+        }
+
+        .form-group input, 
+        .form-group select, 
+        .form-group textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #CCC;
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-group input:focus, 
+        .form-group select:focus, 
+        .form-group textarea:focus {
+            outline: none;
+            border-color: var(--primary-orange);
+        }
+
+        .form-container button {
+            width: 100%;
+            justify-content: center;
+            margin-top: 10px;
+        }
+
+        /* Footer & Contact Info */
+        footer {
+            background-color: #1A252F;
+            color: var(--white);
+            padding: 40px 5%;
+            text-align: center;
+        }
+
+        .contact-info {
+            margin-bottom: 20px;
+        }
+
+        .contact-info p {
+            margin: 5px 0;
+        }
+
+        .contact-info a {
+            color: var(--primary-orange);
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-info a:hover {
+            text-decoration: underline;
+        }
+
+        .footer-credits {
+            font-size: 0.9rem;
+            color: #7F8C8D;
+            border-top: 1px solid #2C3E50;
+            padding-top: 20px;
+            margin-top: 20px;
         }
     </style>
 </head>
 <body>
+    <!-- Header Navigation -->
+    <header>
+        <div class="logo">Schmidt's <span>Home Improvement</span></div>
+        <nav>
+            <a href="#services">Services</a>
+            <a href="#about">About Us</a>
+            <a href="#projects">Projects</a>
+            <a href="#estimate">Get An Estimate</a>
+        </nav>
+    </header>
 
-    <h1>Washer & Dryer Rental Signup</h1>
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>Quality Construction & Remodeling</h1>
+        <p>Your local Cañon City expert for home upgrades, new construction, and structural repairs.</p>
+        <a href="#estimate" class="btn-hammer"><span class="hammer-icon">🔨</span>Request a Free Estimate</a>
+    </section>
 
-    <p>Fill out the form below and we'll contact you.</p>
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2>Our Core Expertise</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <h3>New Construction</h3>
+                <p>Building your dreams from the foundation up with precision framing, solid layouts, and dependable structural engineering.</p>
+            </div>
+            <div class="service-card">
+                <h3>Home Remodeling</h3>
+                <p>Breathe new life into kitchens, bathrooms, and basements. Modern updates designed around your daily lifestyle.</p>
+            </div>
+            <div class="service-card">
+                <h3>Home Improvements</h3>
+                <p>From essential general repairs to structural additions. We patch up wear-and-tear or completely expand your existing spaces.</p>
+            </div>
+        </div>
+    </section>
 
-    <div class="box">
+    <!-- About Us Section -->
+    <section class="about" id="about">
+        <h2>About Noah Schmitz</h2>
+        <p>Owned and operated by Noah Schmitz, <strong>Schmidt's Home Improvement</strong> is a dedicated local business proudly rooted in Cañon City, Colorado. We believe that professional building shouldn't lose its personal touch. Unlike large, hands-off corporations, Noah works closely with every client to make sure nothing gets missed.</p>
+        <p>We treat your home like our own. Whether it is fixing a small structural headache or mapping out a complete custom property overhaul, we bring honest local pricing, clear project timelines, and high-tier workmanship to every single job site.</p>
+    </section>
 
-        <form action="https://formsubmit.co/YOUR_EMAIL@gmail.com" method="POST">
+    <!-- Gallery Placeholder Section -->
+    <section class="gallery-placeholder" id="projects">
+        <h2>Our Past Projects</h2>
+        <div class="gallery-box">
+            <h3>📷 Photo Gallery Coming Soon</h3>
+            <p>Noah has been busy keeping tools moving and finishing beautiful builds all over Fremont County! We are currently compiling our job portfolio. Check back soon to see high-resolution breakdowns of our completed remodels and framing builds.</p>
+        </div>
+    </section>
+    <!-- Project Consultation Sheet -->
+    <section class="signup-section" id="estimate">
+        <div class="form-container">
+            <h2>Start Your Project Sheet</h2>
+            <p>Fill out the construction criteria below, and Noah will reach out directly to discuss timelines and blueprint details.</p>
+            
+            <form action="#" method="POST" onsubmit="alert('Thank you! Noah will contact you shortly.'); return false;">
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" required placeholder="John Doe">
+                </div>
 
-            <!-- FormSubmit Settings -->
-            <input type="hidden" name="_captcha" value="false">
-            <input type="hidden" name="_template" value="table">
-            <input type="hidden" name="_subject" value="New Washer & Dryer Rental Lead">
+                <div class="form-group">
+                    <label for="phone">Phone Number</label>
+                    <input type="tel" id="phone" required placeholder="(719) 555-0123">
+                </div>
 
-            <!-- Optional Thank You Page -->
-            <!--
-            <input type="hidden" name="_next" value="https://YOURUSERNAME.github.io/thankyou.html">
-            -->
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" required placeholder="name@example.com">
+                </div>
 
-            <input
-                type="text"
-                name="Full Name"
-                placeholder="Full Name"
-                required>
+                <div class="form-group">
+                    <label for="address">Project Property Address</label>
+                    <input type="text" id="address" required placeholder="123 Main St, Cañon City, CO">
+                </div>
 
-            <input
-                type="tel"
-                name="Phone Number"
-                placeholder="Phone Number"
-                required>
+                <div class="form-group">
+                    <label for="project-type">Primary Project Focus</label>
+                    <select id="project-type" required>
+                        <option value="">-- Select Project Type --</option>
+                        <option value="new-construction">New Custom Construction</option>
+                        <option value="remodel">Complete Home Remodeling</option>
+                        <option value="home-improvement">General Improvements & Repairs</option>
+                        <option value="other">Other Unique Build</option>
+                    </select>
+                </div>
 
-            <input
-                type="email"
-                name="Email Address"
-                placeholder="Email Address"
-                required>
+                <div class="form-group">
+                    <label for="details">Project Goals & Description</label>
+                    <textarea id="details" rows="4" required placeholder="Tell Noah what you are looking for (e.g., room sizes, materials, structural issues to fix...)"></textarea>
+                </div>
 
-            <select name="Preferred Package" required>
-                <option value="">Select Package</option>
-                <option value="Full Combo Set ($50/mo)">Full Combo Set ($50/mo)</option>
-                <option value="Washer Only ($25/mo)">Washer Only ($25/mo)</option>
-                <option value="Dryer Only ($25/mo)">Dryer Only ($25/mo)</option>
-            </select>
+                <button type="submit" class="btn-hammer"><span class="hammer-icon">🔨</span>Submit Project Details</button>
+            </form>
+        </div>
+    </section>
 
-            <input
-                type="text"
-                name="Preferred Delivery Date"
-                placeholder="Preferred Delivery Date"
-                required>
-
-            <textarea
-                name="Delivery Address"
-                rows="4"
-                placeholder="Full Delivery Address"
-                required></textarea>
-
-            <button type="submit">
-                Submit Rental Request
-            </button>
-
-        </form>
-
-    </div>
+    <!-- Footer & Contact Details -->
+    <footer>
+        <div class="contact-info">
+            <h3>Get In Touch Directly</h3>
+            <p>📍 Operating out of Cañon City, Colorado</p>
+            <p>📞 Phone: <a href="tel:7194291602">719-429-1602</a></p>
+            <p>✉️ Email: <a href="mailto:noahschmitz@live.com">noahschmitz@live.com</a></p>
+        </div>
+        <div class="footer-credits">
+            &copy; 2026 Schmidt's Home Improvement. All Rights Reserved. Built with pride.
+        </div>
+    </footer>
 
 </body>
 </html>
