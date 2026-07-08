@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Washer & Dryer Rental Signup</title>
+
+    <style>
+        *{
+            box-sizing:border-box;
+        }
+
+        body{
+            font-family:Arial, sans-serif;
+            background:#f4f4f4;
+            max-width:600px;
+            margin:50px auto;
+            padding:20px;
+        }
+
+        h1{
+            text-align:center;
+            color:#222;
+        }
+
+        p{
+            text-align:center;
+            color:#555;
+        }
+
+        .box{
+            background:white;
+            padding:25px;
+            border-radius:10px;
+            box-shadow:0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        input,
+        select,
+        textarea{
+            width:100%;
+            padding:12px;
+            margin:10px 0;
+            border:1px solid #ccc;
+            border-radius:5px;
+            font-size:16px;
+        }
+
+        button{
+            width:100%;
+            padding:15px;
+            background:#22c55e;
+            color:white;
+            border:none;
+            border-radius:5px;
+            font-size:18px;
+            font-weight:bold;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#16a34a;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Washer & Dryer Rental Signup</h1>
+
+    <p>Fill out the form below and we'll contact you.</p>
+
+    <div class="box">
+
+        <form action="https://formsubmit.co/YOUR_EMAIL@gmail.com" method="POST">
+
+            <!-- FormSubmit Settings -->
+            <input type="hidden" name="_captcha" value="false">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_subject" value="New Washer & Dryer Rental Lead">
+
+            <!-- Optional Thank You Page -->
+            <!--
+            <input type="hidden" name="_next" value="https://YOURUSERNAME.github.io/thankyou.html">
+            -->
+
+            <input
+                type="text"
+                name="Full Name"
+                placeholder="Full Name"
+                required>
+
+            <input
+                type="tel"
+                name="Phone Number"
+                placeholder="Phone Number"
+                required>
+
+            <input
+                type="email"
+                name="Email Address"
+                placeholder="Email Address"
+                required>
+
+            <select name="Preferred Package" required>
+                <option value="">Select Package</option>
+                <option value="Full Combo Set ($50/mo)">Full Combo Set ($50/mo)</option>
+                <option value="Washer Only ($25/mo)">Washer Only ($25/mo)</option>
+                <option value="Dryer Only ($25/mo)">Dryer Only ($25/mo)</option>
+            </select>
+
+            <input
+                type="text"
+                name="Preferred Delivery Date"
+                placeholder="Preferred Delivery Date"
+                required>
+
+            <textarea
+                name="Delivery Address"
+                rows="4"
+                placeholder="Full Delivery Address"
+                required></textarea>
+
+            <button type="submit">
+                Submit Rental Request
+            </button>
+
+        </form>
+
+    </div>
+
+</body>
+</html>
