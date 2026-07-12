@@ -5,20 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Schmitz Home Improvement | Cañon City, CO</title>
     
-    <!-- Dynamic Favicon Loader: Pulls the file found in image/logo folder -->
-    <link rel="icon" href="image/logo/" type="image/x-icon">
+    <!-- Explicit Browser Tab Icon File Path Mapping -->
+    <link rel="icon" href="image/logo/logo.jpg" type="image/x-icon">
 
     <style>
-        /* --- 🎨 THEME & COLOR PALETTE ARCHITECTURE --- */
+        /* --- 🎨 SYSTEM THEME DESIGN VARIABLES --- */
         :root {
-            --foundation-dark: #3E2723;       /* Deep Wood Bark Brown */
-            --interface-light: #F5F5F7;      /* Silver Birch / Platinum White */
-            --spotlight-warm: #CD853F;       /* Honey Oak Cedar (High-Value Words) */
-            --action-green: #2E7D32;         /* Forest Green Call Button */
-            --text-dark: #212121;            /* Deep Charcoal for Reading Body Text */
+            --foundation-dark: #3E2723;       /* Deep Wood Bark Brown background */
+            --interface-light: #F5F5F7;      /* Silver Birch / White Platinum Panels */
+            --spotlight-warm: #CD853F;       /* Honey Oak Cedar (High-Value Accent Words) */
+            --action-green: #2E7D32;         /* Forest Green Dynamic Booking Action Button */
+            --text-dark: #212121;            /* Deep Charcoal for Highly Readable Body Text */
         }
 
-        /* --- 🪵 GLOBAL BACKGROUND PIPELINE --- */
+        /* --- 🪵 GLOBAL FLAT ARCHITECTURE STYLING --- */
         * {
             box-sizing: border-box;
             margin: 0;
@@ -29,15 +29,11 @@
         body {
             color: var(--text-dark);
             background-color: var(--interface-light);
-            /* Automated Folder Pipeline: Loads whatever image format is in the folder */
-            background-image: linear-gradient(rgba(62, 39, 35, 0.88), rgba(62, 39, 35, 0.88)), url('image/home_page/');
-            background-attachment: fixed;
-            background-size: cover;
-            background-position: center;
             line-height: 1.6;
+            overflow-x: hidden;
         }
 
-        /* --- 🏷️ SPOTLIGHT LAYER: HONEY OAK CEDAR TYPOGRAPHY --- */
+        /* --- 🏷️ HONEY OAK CEDAR KEYWORD ACCENTS --- */
         .spotlight-text {
             color: var(--spotlight-warm) !important;
             font-weight: 700;
@@ -45,49 +41,54 @@
 
         h1, h2, h3, h4 {
             font-family: 'Montserrat', sans-serif;
-            color: var(--interface-light);
+            font-weight: 700;
         }
 
-        /* --- 🗂️ NAV BAR & GLOBAL AUTOMATED LOGO --- */
+        /* --- 🗂️ NAV BAR WITH SCROLL FADE CONFIGURATIONS --- */
         header {
             position: sticky;
             top: 0;
             z-index: 1000;
             background-color: var(--foundation-dark);
-            border-bottom: 3px solid var(--spotlight-warm);
+            border-bottom: 4px solid var(--spotlight-warm);
             padding: 15px 5%;
             display: flex;
             justify-content: space-between;
             align-items: center;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            /* Smooth Transition for the scrolling fade & slide effect */
+            transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1), transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         .logo-container {
             display: flex;
             align-items: center;
+            text-decoration: none;
         }
 
-        /* Automatically renders the single image inside image/logo/ */
+        /* Explicit path referencing logo.jpg */
         .logo-img {
             height: 55px;
             width: auto;
             object-fit: contain;
+            border-radius: 4px;
         }
 
-        nav a {
+        header nav a {
             color: var(--interface-light);
             text-decoration: none;
-            margin: 0 15px;
+            margin: 0 18px;
             font-weight: 600;
             font-size: 1.05rem;
+            position: relative;
             transition: color 0.3s ease;
         }
 
-        nav a:hover {
+        header nav a:hover, header nav a.active-nav-link {
             color: var(--spotlight-warm);
         }
 
-        /* --- 📞 FOREST GREEN CALL ACTION PANEL --- */
+        /* --- 📞 FOREST GREEN PHONE MODULE --- */
         .call-btn {
             background-color: var(--action-green);
             color: #ffffff;
@@ -115,7 +116,7 @@
             transform-origin: bottom center;
         }
 
-        /* Automatically swings rhythmic-style when container has class 'active-swing' */
+        /* Continual rotation swing action triggered when active-swing is added by JS */
         .active-swing .hammer-icon {
             animation: hammerPivot 0.6s ease-in-out infinite alternate;
         }
@@ -124,48 +125,81 @@
             0% { transform: rotate(15deg); }
             100% { transform: rotate(-35deg); }
         }
+    </style>
+</head>
+<style>
+        /* --- 🏠 HERO SHOWROOM & GRAPHIC ELEMENTS --- */
+        .hero-banner-frame {
+            width: 100%;
+            max-height: 480px;
+            overflow: hidden;
+            position: relative;
+            border-bottom: 5px solid var(--spotlight-warm);
+            background-color: var(--foundation-dark);
+        }
 
-        /* --- 🏠 HERO SECTION --- */
-        .hero {
-            padding: 100px 5%;
+        /* Explicit file path mapping directly targeting home_page.jpg at top of site */
+        .hero-img {
+            width: 100%;
+            height: 480px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-welcome-hub {
+            padding: 60px 5%;
             text-align: center;
-            max-width: 900px;
+            max-width: 1000px;
             margin: 0 auto;
         }
 
-        .hero h1 {
-            font-size: 3rem;
+        .hero-welcome-hub h1 {
+            font-size: 2.8rem;
+            color: var(--foundation-dark);
             margin-bottom: 20px;
-            text-shadow: 2px 2px 8px rgba(0,0,0,0.6);
+            line-height: 1.2;
         }
 
-        .hero p {
-            font-size: 1.3rem;
-            color: var(--interface-light);
+        .hero-welcome-hub p {
+            font-size: 1.25rem;
+            color: #444444;
             margin-bottom: 35px;
-            text-shadow: 1px 1px 4px rgba(0,0,0,0.5);
         }
 
-        /* --- 📄 SECTIONS LAYOUT --- */
+        /* --- 📄 SEPARATE PAGES VISUAL STATE ROUTER --- */
+        .page-view {
+            display: none; /* Keeps pages hidden until active tab is clicked */
+            animation: pageFadeSlide 0.5s ease forward;
+        }
+
+        .page-view.active {
+            display: block; /* Mounts active page to make them look completely separate */
+        }
+
+        @keyframes pageFadeSlide {
+            0% { opacity: 0; transform: translateY(15px); }
+            100% { opacity: 1; transform: translateY(0); }
+        }
+
         .section-container {
-            background-color: rgba(245, 245, 247, 0.96);
+            background-color: #ffffff;
             border-radius: 12px;
-            padding: 50px 5%;
+            padding: 50px 6%;
             margin: 40px auto;
             max-width: 1200px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.06);
             border-left: 6px solid var(--foundation-dark);
         }
 
         .section-title {
             color: var(--foundation-dark);
-            font-size: 2.2rem;
+            font-size: 2.3rem;
             margin-bottom: 25px;
             border-bottom: 3px solid var(--spotlight-warm);
-            padding-bottom: 10px;
+            padding-bottom: 12px;
         }
 
-        /* --- 🫂 NEIGHBORLY ABOUT US TEXT LAYOUT --- */
+        /* --- 🫂 TEXT AND SERVICE MATRIX PANELS --- */
         .about-text {
             font-size: 1.15rem;
             color: #333333;
@@ -176,18 +210,18 @@
             margin-bottom: 20px;
         }
 
-        /* --- 🔀 3D FLIPPING MASTER SERVICE CARDS --- */
         .services-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
-            gap: 25px;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 30px;
             margin-top: 30px;
         }
 
+        /* --- 🔀 3D FLIPPING HOVER MECHANICS --- */
         .flip-card {
             background-color: transparent;
             width: 100%;
-            height: 240px;
+            height: 250px;
             perspective: 1000px;
         }
 
@@ -198,13 +232,11 @@
             text-align: center;
             transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
             transform-style: preserve-3d;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            box-shadow: 0 5px 18px rgba(0,0,0,0.05);
             border-radius: 8px;
         }
 
-        /* Dynamic Interaction triggers a clean 180 barrel roll swap */
-        .flip-card:hover .flip-card-inner, 
-        .flip-card:focus-within .flip-card-inner {
+        .flip-card:hover .flip-card-inner, .flip-card:focus-within .flip-card-inner {
             transform: rotateY(180deg);
         }
 
@@ -224,13 +256,13 @@
 
         .flip-card-front {
             background-color: #ffffff;
-            border: 1px solid #e0e0e0;
+            border: 1px solid #e2e8f0;
             border-bottom: 4px solid var(--foundation-dark);
         }
 
         .flip-card-front h3 {
-            color: var(--spotlight-warm);
-            font-size: 1.3rem;
+            color: var(--foundation-dark);
+            font-size: 1.25rem;
             margin-bottom: 12px;
         }
 
@@ -249,43 +281,30 @@
 
         .flip-card-back h4 {
             color: var(--spotlight-warm);
-            margin-bottom: 10px;
+            margin-bottom: 12px;
             font-size: 1.1rem;
-            border-bottom: 1px solid rgba(205, 133, 63, 0.4);
+            border-bottom: 1px solid rgba(205, 133, 63, 0.3);
             width: 100%;
             padding-bottom: 4px;
         }
 
-        .flip-card-back ul {
-            list-style-type: none;
-        }
-
+        .flip-card-back ul { list-style-type: none; }
         .flip-card-back li {
-            font-size: 0.88rem;
-            margin-bottom: 6px;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
             display: flex;
             align-items: center;
-            gap: 6px;
+            gap: 8px;
         }
-
         .flip-card-back li::before {
             content: "✓";
             color: var(--spotlight-warm);
             font-weight: bold;
         }
-
-        /* --- 📞 CONTACT ELEMENT PLATES --- */
-        .contact-layout {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 30px;
-        }
-
-        .contact-info-plate {
-            flex: 1;
-            min-width: 300px;
-        }
-
+        /* --- 📞 UTILITY BLOCKS AND GRID FRAMING --- */
+        .contact-layout { display: flex; flex-wrap: wrap; gap: 35px; }
+        .contact-info-plate { flex: 1; min-width: 320px; }
+        
         .contact-link-block {
             display: inline-block;
             background-color: var(--foundation-dark);
@@ -301,492 +320,673 @@
             border: 2px solid var(--spotlight-warm);
         }
 
-        .contact-link-block:hover {
-            background-color: #2b1b18;
-        }
-
+        .contact-link-block:hover { background-color: #2b1b18; }
         .map-wrapper {
             flex: 1;
-            min-width: 300px;
-            height: 350px;
+            min-width: 320px;
+            height: 380px;
             border-radius: 8px;
             overflow: hidden;
-            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
             border: 3px solid var(--foundation-dark);
         }
+
+        .quick-facts-box {
+            background-color: var(--interface-light);
+            padding: 25px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 5px solid var(--spotlight-warm);
+        }
+
+        .quick-facts-box ul { list-style: none; }
+        .quick-facts-box li { margin-bottom: 10px; font-size: 1.05rem; }
+
+        .route-link-btn {
+            background-color: var(--foundation-dark);
+            color: white;
+            padding: 14px 28px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-weight: 700;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .route-link-btn:hover { background-color: #2c1b19; }
 
         footer {
             background-color: var(--foundation-dark);
             color: var(--interface-light);
             text-align: center;
-            padding: 25px;
-            margin-top: 60px;
+            padding: 30px;
+            margin-top: 80px;
             border-top: 4px solid var(--spotlight-warm);
             font-size: 0.95rem;
-        }
-
-        /* --- 📱 MOBILE OPTIMIZATION RESPONSIVENESS --- */
-        @media (max-width: 768px) {
-            header { flex-direction: column; gap: 15px; text-align: center; }
-            .hero h1 { font-size: 2.1rem; }
-            .hero p { font-size: 1.1rem; }
-            .section-title { font-size: 1.7rem; }
         }
     </style>
 </head>
 <body>
 
-    <!-- 🗺️ AUTOMATED GLOBAL NAVIGATION HEADER -->
+    <!-- 🗺️ GLOBAL HEADER BAR WITH SCROLL TRACKING AUTOMATION -->
     <header>
-        <div class="logo-container">
-            <!-- Pipeline Engine: Directly maps folder path. Reads whatever image file is dropped in inside root image/logo/ -->
-            <img src="image/logo/" alt="Schmitz Home Improvement Logo" class="logo-img" onerror="this.style.display='none';">
-            <span style="color: var(--interface-light); font-weight: 800; font-size: 1.3rem; margin-left: 10px; font-family:'Montserrat'; letter-spacing: 1px;">SCHMITZ <span style="color: var(--spotlight-warm); font-weight:400;">HOME IMPROVEMENT</span></span>
-        </div>
+        <a href="#home" class="logo-container route-trigger">
+            <!-- Fixed Image Folder Mapping targeting logo.jpg -->
+            <img src="image/logo/logo.jpg" alt="Schmitz Home Improvement Logo" class="logo-img">
+            <span style="color: var(--interface-light); font-weight: 800; font-size: 1.35rem; margin-left: 12px; font-family:'Montserrat'; letter-spacing: 0.5px;">SCHMITZ <span class="spotlight-text" style="font-weight:400;">HOME IMPROVEMENT</span></span>
+        </a>
         <nav>
-            <a href="#home">Home</a>
+            <a href="#home" class="active-nav-link">Home</a>
             <a href="#about">About Us</a>
             <a href="#services">Services</a>
             <a href="#contact">Contact</a>
         </nav>
-        <!-- Forest Green Call Action Button containing the animated pivot hammer -->
         <a href="tel:7194291602" class="call-btn hammer-btn-target">
-            <span class="hammer-icon">🔨</span> CALL US NOW: 719-429-1602
+            <span class="hammer-icon">🔨</span> CALL NOW: 719-429-1602
         </a>
     </header>
 
-    <!-- 🏠 DYNAMIC HERO HOME PANEL -->
-    <section class="hero" id="home">
-        <h1>Cañon City’s Trusted <span class="spotlight-text">Structural Remodeling</span> & Fine-Finish Specialists</h1>
-        <p>Driven by over 15 years of professional construction experience. Fully licensed, deeply experienced, and built with genuine Colorado integrity.</p>
-        <a href="tel:7194291602" class="call-btn hammer-btn-target" style="padding: 16px 32px; font-size: 1.2rem; border-color: var(--spotlight-warm);">
-            <span class="hammer-icon">🔨</span> Book Your Free Estimate
-        </a>
-    </section>
-
-    <!-- 🫂 HUMANE & NEIGHBORLY ABOUT US PASSAGE -->
-    <section class="section-container" id="about">
-        <h2 class="section-title">Meet Your Neighbor, <span class="spotlight-text">Noah Schmitz</span></h2>
-        <div class="about-text">
-            <p>Hey there! I’m Noah Schmitz, the face behind <strong>Schmitz Home Improvement</strong>. If you’ve spent any time around Fremont County, you already know how special our piece of Colorado is. This isn't just my target business window—this is my home, and the folks living here are my absolute neighbors.</p>
-            <p>I’ve been swinging a framing hammer, pouring foundations, and working in heavy commercial and residential construction for over <strong>15 years</strong> now. Over that time, I’ve learned that a house isn't just a basic collection of wall studs and layout sheetrock; it's exactly where your family makes memories. That’s why I started this company. I wanted to bring reliable, friendly, top-tier craftsmanship directly to your front doorstep.</p>
-            <p>When you hire us, you’re getting an operation that is <strong>fully licensed, deeply experienced</strong>, and fiercely proud of our local reputability. Whether you have a complex structural renovation that needs a master eye, or just a nagging honey-do list of agile handyman fixes around your property, I promise to treat your layout like my very own. We show up with a smile, we work hard until the project is buttoned down perfectly, and we don't pack up our trucks until you're thrilled with the result.</p>
-            <p>Next time you see our work truck rolling down the road near downtown or Lincoln Park, give us a wave! And if your home needs a little local love, let’s chat.</p>
+    <!-- 🏠 PAGE PANEL 1: HOME PAGE VIEW -->
+    <main class="page-view active" id="home">
+        <div class="hero-banner-frame">
+            <!-- Fixed Image Folder Mapping targeting home_page.jpg banner -->
+            <img src="image/home_page/home_page.jpg" alt="Schmitz Home Improvement Showroom Layout" class="hero-img">
         </div>
-    </section>
 
-    <!-- 🔀 THE 20 INTERACTIVE 3D FLIPPING MASTER SERVICE CARDS (Part A) -->
-    <section class="section-container" id="services">
-        <h2 class="section-title">Our Master <span class="spotlight-text">Capabilities</span> & House Repairs</h2>
-        <p style="color: #555; margin-bottom: 25px;">Hover over a service card below (or tap on mobile) to view real transformations Noah has completed right here in our community!</p>
-        
-        <div class="services-grid">
-            <!-- Card 1 -->
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Custom Decks & Porches</h3>
-                        <p>Heavy-timber outdoor framing designed for mountain weather elements.</p>
-                    </div>
-                    <div class="flip-card-back">
-                        <h4>Completed Projects</h4>
-                        <ul>
-                            <li>Structural mountain decks</li>
-                            <li>Wraparound timber porches</li>
-                            <li>Detached dining platforms</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 2 -->
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Foundation Stabilization</h3>
-                        <p>Restoring baseline level support to masonry and concrete borders.</p>
-                    </div>
-                    <div class="flip-card-back">
-                        <h4>Completed Projects</h4>
-                        <ul>
-                            <li>Sealed deep basement cracks</li>
-                            <li>Leveled sagging sub-joists</li>
-                            <li>Perimeter block stabilization</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 3 -->
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Premium Roofing Solutions</h3>
-                        <p>Complete architectural shingle overlays and weatherproof seal structures.</p>
-                    </div>
-                    <div class="flip-card-back">
-                        <h4>Completed Projects</h4>
-                        <ul>
-                            <li>Patched emergency storm leaks</li>
-                            <li>Replaced cracked flashing</li>
-                            <li>Structural roof truss rebuilds</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 4 -->
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Siding & Refinishing</h3>
-                        <p>Low-maintenance vinyl cladding and complete exterior updates.</p>
-                    </div>
-                    <div class="flip-card-back">
-                        <h4>Completed Projects</h4>
-                        <ul>
-                            <li>Full vinyl siding swap-outs</li>
-                            <li>Engineered wood installations</li>
-                            <li>Deep pressure washing care</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 5 -->
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Gutter & Drainage Systems</h3>
-                        <p>Water diversion systems to keep moisture clear of your foundations.</p>
-                    </div>
-                    <div class="flip-card-back">
-                        <h4>Completed Projects</h4>
-                        <ul>
-                            <li>Re-leveled sagging tracks</li>
-                            <li>Cleared impacted downspouts</li>
-                            <li>Installed leaf-guard barriers</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 6 -->
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Perimeter Enclosures & Gates</h3>
-                        <p>Secure residential yard framing and beautiful boundary lines.</p>
-                    </div>
-                    <div class="flip-card-back">
-                        <h4>Completed Projects</h4>
-                        <ul>
-                            <li>Built cedar privacy fences</li>
-                            <li>Repaired heavy utility gates</li>
-                            <li>Poured concrete retaining walls</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 7 -->
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>High-Efficiency Openings</h3>
-                        <p>Precision door framing and draft-free window swaps.</p>
-                    </div>
-                    <div class="flip-card-back">
-                        <h4>Completed Projects</h4>
-                        <ul>
-                            <li>Hung energy-star windows</li>
-                            <li>Heavy insulated front entries</li>
-                            <li>Sliding glass patio openings</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <!-- Card 8 -->
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Thermal Insulation Upgrades</h3>
-                        <p>Layering premium thermal defenses in unconditioned crawlspaces.</p>
-                    </div>
-                    <div class="flip-card-back">
-                        <h4>Completed Projects</h4>
-                        <ul>
-                            <li>Rolled thick attic insulation</li>
-                            <li>Crawlspace moisture barriers</li>
-                            <li>Empty interior wall fillings</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 9 -->
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Hardwood & Tile Flooring</h3>
-                        <p>Precision layout installation for long-lasting, flat floors.</p>
-                    </div>
-                    <div class="flip-card-back">
-                        <h4>Completed Projects</h4>
-                        <ul>
-                            <li>Laid luxury vinyl plank (LVP)</li>
-                            <li>Porcelain bathroom tiling</li>
-                            <li>Tongue-and-groove planks</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 10 -->
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Cabinetry Refacing & Assembly</h3>
-                        <p>Giving kitchens and bathrooms a high-end look without full demo.</p>
-                    </div>
-                    <div class="flip-card-back">
-                        <h4>Completed Projects</h4>
-                        <ul>
-                            <li>Swapped old cabinet faces</li>
-                            <li>Built custom bath vanities</li>
-                            <li>Installed soft-close tracks</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 11 -->
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Architectural Trim & Moldings</h3>
-                        <p>Sharp finish carpentry that defines the character of a room.</p>
-                    </div>
-                    <div class="flip-card-back">
-                        <h4>Completed Projects</h4>
-                        <ul>
-                            <li>Pinned formal crown moldings</li>
-                            <li>Crisp baseboards & casings</li>
-                            <li>Custom built-in shelf storage</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 12 -->
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Drywall Mastery & Texturing</h3>
-                        <p>Erasing wall damage and creating seamless, beautiful surfaces.</p>
-                    </div>
-                    <div class="flip-card-back">
-                        <h4>Completed Projects</h4>
-                        <ul>
-                            <li>Fixed settlement cracks</li>
-                            <li>Patched doorknob holes</li>
-                            <li>Matched knockdown textures</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 13 -->
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Professional Paint & Coverings</h3>
-                        <p>High-end interior painting with crisp cuts and uniform coats.</p>
-                    </div>
-                    <div class="flip-card-back">
-                        <h4>Completed Projects</h4>
-                        <ul>
-                            <li>Meticulous wall prepping</li>
-                            <li>Trim priming & accent walls</li>
-                            <li>Custom room wallpapering</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 14 -->
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Ceiling Updates & Flattening</h3>
-                        <p>Scraping away old texture elements for flat overhead views.</p>
-                    </div>
-                    <div class="flip-card-back">
-                        <h4>Completed Projects</h4>
-                        <ul>
-                            <li>Scraped old popcorn styles</li>
-                            <li>Patched ceiling water spots</li>
-                            <li>Finished smooth flat ceilings</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-            <!-- Card 15 -->
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Floor Plan Reconfiguration</h3>
-                        <p>Tearing out old partitions to invite natural light into your home.</p>
-                    </div>
-                    <div class="flip-card-back">
-                        <h4>Completed Projects</h4>
-                        <ul>
-                            <li>Framed new bedroom closets</li>
-                            <li>Built structural partitions</li>
-                            <li>Open-concept living rooms</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 16 -->
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Smart Lighting & Fixtures</h3>
-                        <p>Swapping electrical fixtures safely to modernize your spaces.</p>
-                    </div>
-                    <div class="flip-card-back">
-                        <h4>Completed Projects</h4>
-                        <ul>
-                            <li>Mounted heavy chandeliers</li>
-                            <li>Hung variable ceiling fans</li>
-                            <li>Wired smart home dimmers</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 17 -->
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Heavy Wall & Art Mounting</h3>
-                        <p>Secure structural stud anchoring for heavy interior accents.</p>
-                    </div>
-                    <div class="flip-card-back">
-                        <h4>Completed Projects</h4>
-                        <ul>
-                            <li>Anchored massive mirrors</li>
-                            <li>Delicate family galleries</li>
-                            <li>Floating wood bookshelves</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 18 -->
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Precision TV Structural Mounting</h3>
-                        <p>Flat screen mounting with hidden structural wire routing styles.</p>
-                    </div>
-                    <div class="flip-card-back">
-                        <h4>Completed Projects</h4>
-                        <ul>
-                            <li>Full-motion articulating mounts</li>
-                            <li>Solid timber stud tracking</li>
-                            <li>Low-voltage hidden cabling</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 19 -->
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Flat-Pack Furniture Assembly</h3>
-                        <p>Taking the headache out of building complicated boxed furniture.</p>
-                    </div>
-                    <div class="flip-card-back">
-                        <h4>Completed Projects</h4>
-                        <ul>
-                            <li>Complex home office desks</li>
-                            <li>Multi-piece master beds</li>
-                            <li>Tall modular storage racks</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Card 20 -->
-            <div class="flip-card">
-                <div class="flip-card-inner">
-                    <div class="flip-card-front">
-                        <h3>Storage Expansion & Closets</h3>
-                        <p>Maximizing your existing square footage with smart layouts.</p>
-                    </div>
-                    <div class="flip-card-back">
-                        <h4>Completed Projects</h4>
-                        <ul>
-                            <li>Custom wood walk-in pantries</li>
-                            <li>Wire and wood shelf systems</li>
-                            <li>Utility laundry room setups</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-
+        <div class="hero-welcome-hub">
+            <h1>Expert Residential Remodeling & <span class="spotlight-text">Handyman Repairs</span></h1>
+            <p>Providing premium craftsmanship, honest communication, and robust structural integrity across Cañon City for years.</p>
+            <a href="tel:7194291602" class="call-btn hammer-btn-target" style="padding: 15px 30px; font-size: 1.15rem; border-color: var(--spotlight-warm);">
+                <span class="hammer-icon">🔨</span> Book Free Estimate
+            </a>
         </div>
-    </section>
 
-    <!-- 📞 SECTION 4: CONTACT & AREA MAP -->
-    <section class="section-container" id="contact">
-        <h2 class="section-title">Start Your Project Today with <span class="spotlight-text">Noah</span></h2>
-        <div class="contact-layout">
-            <div class="contact-info-plate">
-                <p class="about-text">Ready to get your home improvement project started? Click below to call Noah directly. We proudly serve <strong>Cañon City, Florence, Penrose, Wetmore</strong>, and all surrounding areas across Fremont County.</p>
+        <div class="section-container">
+            <h2 class="section-title">Welcome to <span class="spotlight-text">Schmitz Home Improvement</span></h2>
+            <div class="about-text">
+                <p>Looking for a dependable expert to handle your house updates? At Schmitz Home Improvement, we take pride in delivering clean, reliable, and professional service on every single square inch of your home.</p>
                 
-                <!-- Heavy-duty interactive calling card with pivoting hammer active element -->
-                <a href="tel:7194291602" class="contact-link-block hammer-btn-target">
-                    <span class="hammer-icon">🔨</span> Click to Call: 719-429-1602
+                <div class="quick-facts-box">
+                    <h4>📋 Homeowner Quick Overview:</h4>
+                    <ul style="margin-top: 10px;">
+                        <li>💰 <span class="spotlight-text">Transparent Base Rate:</span> Straightforward, competitive pricing structure tailored to fit your project budget.</li>
+                        <li>📅 <span class="spotlight-text">Operating Hours:</span> Monday through Saturday, 7:00 AM to 6:00 PM.</li>
+                        <li>🛠️ <span class="spotlight-text">Experience Matrix:</span> Backed by over 15 years of professional construction and finish mastery.</li>
+                        <li>🛡️ <span class="spotlight-text">Full Protection:</span> Fully licensed and general liability insured for your peace of mind.</li>
+                    </ul>
+                </div>
+
+                <h3 style="color: var(--foundation-dark); margin: 30px 0 15px 0;">Our Most Popular Services</h3>
+                <p>We handle everything from major structural framing to your small household maintenance tasks. Here are a few things we do best:</p>
+            </div>
+            <!-- Front Page Featured Service Display Matrix -->
+            <div class="services-grid" style="margin-bottom: 35px;">
+                <!-- Card 1 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3 class="spotlight-text">Custom Decks & Porches</h3>
+                            <p>Heavy-timber outdoor framing designed for mountain weather elements.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Structural mountain decks</li>
+                                <li>Wraparound timber porches</li>
+                                <li>Detached dining platforms</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 2 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3 class="spotlight-text">Premium Roofing Solutions</h3>
+                            <p>Complete architectural shingle overlays and weatherproof seal structures.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Patched emergency storm leaks</li>
+                                <li>Replaced cracked flashing</li>
+                                <li>Structural roof truss rebuilds</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 3 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3 class="spotlight-text">Drywall Mastery & Texturing</h3>
+                            <p>Erasing wall damage and creating seamless, beautiful surfaces.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Fixed settlement cracks</li>
+                                <li>Patched doorknob holes</li>
+                                <li>Matched knockdown textures</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div style="text-align: center;">
+                <a href="#services" class="route-link-btn route-trigger hammer-btn-target">
+                    <span class="hammer-icon">🔨</span> View All 20 Services
                 </a>
+            </div>
+        </div>
+    </main>
+
+    <!-- 🫂 PAGE PANEL 2: ABOUT US VIEW -->
+    <main class="page-view" id="about">
+        <div class="section-container">
+            <h2 class="section-title">Meet Your Local Contractor, <span class="spotlight-text">Noah Schmitz</span></h2>
+            <div class="about-text">
+                <p>Hey there! I’m Noah Schmitz, the owner and operator of <strong>Schmitz Home Improvement</strong>. If you’ve spent any time around Fremont County, you already know how beautiful and unique our corner of Colorado is. This isn't just my general service area—this is my home town, and the folks living here are my true neighbors.</p>
                 
-                <p style="font-weight: 700; margin-top: 25px; color: var(--foundation-dark); font-size: 1.1rem;">Operating Hours:</p>
-                <p style="font-size: 1.05rem; color: #333333;">Monday – Saturday: 7:00 AM – 6:00 PM<br>Sunday: Closed for Family Day</p>
+                <div style="background-color: var(--foundation-dark); color: white; padding: 25px; border-radius: 8px; margin: 25px 0; border-right: 5px solid var(--spotlight-warm);">
+                    <h4 style="color: var(--spotlight-warm); margin-bottom: 10px;">Why Partner With Schmitz Home Improvement?</h4>
+                    <p style="font-size: 1.05rem; line-height: 1.6;">"I’ve been swinging a framing hammer, pouring raw foundations, and working in heavy commercial building and residential construction for over <strong>15 years</strong>. I've spent years running services right here in <strong>Cañon City</strong>. When you hire us, you get a contractor who is <strong>fully licensed, deeply experienced</strong>, and genuinely proud of our neighborhood reputation."</p>
+                </div>
+
+                <p>Over my years in the field, I’ve learned that a house isn't just a basic frame of studs and drywall panels; it's where your family makes memories. That’s why I started this company. I wanted to bring reliable, friendly, top-tier craftsmanship directly to your doorstep without the runaround.</p>
+                <p>Whether you have a major structural renovation that requires an expert eye, or just a small honey-do list of handyman fixes around the property, I promise to treat your project like my very own. We show up on time with a smile, we work hard until the project is buttoned down perfectly, and we don't leave until you're completely thrilled with our work.</p>
+                <p>Next time you see our truck rolling down the road, give us a wave! And if your home needs a little professional care, let’s chat.</p>
+                
+                <div style="text-align: center; margin-top: 35px;">
+                    <a href="#contact" class="route-link-btn route-trigger hammer-btn-target">
+                        <span class="hammer-icon">🔨</span> Contact Noah Personally
+                    </a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 🔀 PAGE PANEL 3: MASTER CAPABILITIES SERVICES MATRIX -->
+    <main class="page-view" id="services">
+        <div class="section-container">
+            <h2 class="section-title">Our Master <span class="spotlight-text">Capabilities</span> & Repairs</h2>
+            <div class="quick-facts-box" style="margin-bottom: 30px; background-color: #ffffff; border: 1px solid #e2e8f0; border-left: 5px solid var(--spotlight-warm);">
+                <p>🕒 <span class="spotlight-text">Service Window:</span> Mon - Sat: 7:00 AM - 6:00 PM | Fully Licensed & Insured across Colorado.</p>
+                <p style="margin-top: 5px;">👇 Hover or tap on any service card below to view real completed project configurations!</p>
             </div>
             
-            <div class="map-wrapper">
-                <!-- Embedded Regional Map Centered directly on Cañon City, Colorado -->
-                <iframe src="https://google.com" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+            <div class="services-grid">
+                <!-- Card 1 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Custom Decks & Porches</h3>
+                            <p>Heavy-timber outdoor framing designed for mountain weather elements.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Structural mountain decks</li>
+                                <li>Wraparound timber porches</li>
+                                <li>Detached dining platforms</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Foundation Stabilization</h3>
+                            <p>Restoring baseline level support to masonry and concrete borders.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Sealed deep basement cracks</li>
+                                <li>Leveled sagging sub-joists</li>
+                                <li>Perimeter block stabilization</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Premium Roofing Solutions</h3>
+                            <p>Complete architectural shingle overlays and weatherproof seal structures.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Patched emergency storm leaks</li>
+                                <li>Replaced cracked flashing</li>
+                                <li>Structural roof truss rebuilds</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Siding & Refinishing</h3>
+                            <p>Low-maintenance vinyl cladding and complete exterior updates.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Full vinyl siding swap-outs</li>
+                                <li>Engineered wood installations</li>
+                                <li>Deep pressure washing care</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 5 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Gutter & Drainage Systems</h3>
+                            <p>Water diversion systems to keep moisture clear of your foundations.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Re-leveled sagging tracks</li>
+                                <li>Cleared impacted downspouts</li>
+                                <li>Installed leaf-guard barriers</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 6 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Perimeter Enclosures & Gates</h3>
+                            <p>Secure residential yard framing and beautiful boundary lines.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Built cedar privacy fences</li>
+                                <li>Repaired heavy utility gates</li>
+                                <li>Poured concrete retaining walls</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 7 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>High-Efficiency Openings</h3>
+                            <p>Precision door framing and draft-free window swaps.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Hung energy-star windows</li>
+                                <li>Heavy insulated front entries</li>
+                                <li>Sliding glass patio openings</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 8 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Thermal Insulation Upgrades</h3>
+                            <p>Layering premium thermal defenses in unconditioned crawlspaces.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Rolled thick attic insulation</li>
+                                <li>Crawlspace moisture barriers</li>
+                                <li>Empty interior wall fillings</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 9 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Hardwood & Tile Flooring</h3>
+                            <p>Precision layout installation for long-lasting, flat floors.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Laid luxury vinyl plank (LVP)</li>
+                                <li>Porcelain bathroom tiling</li>
+                                <li>Tongue-and-groove planks</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 10 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Cabinetry Refacing & Assembly</h3>
+                            <p>Giving kitchens and bathrooms a high-end look without full demo.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Swapped old cabinet faces</li>
+                                <li>Built modern vanity bases</li>
+                                <li>Installed soft-close tracks</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                <!-- Card 11 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Architectural Trim & Moldings</h3>
+                            <p>Sharp finish carpentry that defines the character of a room.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Pinned formal crown moldings</li>
+                                <li>Crisp baseboards & casings</li>
+                                <li>Custom built-in shelf storage</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 12 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Drywall Mastery & Texturing</h3>
+                            <p>Erasing wall damage and creating seamless, beautiful surfaces.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Fixed settlement cracks</li>
+                                <li>Patched doorknob holes</li>
+                                <li>Matched knockdown textures</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 13 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Professional Paint & Coverings</h3>
+                            <p>High-end interior painting with crisp cuts and uniform coats.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Meticulous wall prepping</li>
+                                <li>Trim priming & accent walls</li>
+                                <li>Custom room wallpapering</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 14 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Ceiling Updates & Flattening</h3>
+                            <p>Scraping away old texture elements for flat overhead views.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Scraped old popcorn styles</li>
+                                <li>Patched ceiling water spots</li>
+                                <li>Finished smooth flat ceilings</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 15 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Floor Plan Reconfiguration</h3>
+                            <p>Tearing out old partitions to invite natural light into your home.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Framed new bedroom closets</li>
+                                <li>Built structural partitions</li>
+                                <li>Open-concept living rooms</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 16 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Smart Lighting & Fixtures</h3>
+                            <p>Swapping electrical fixtures safely to modernize your spaces.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Mounted heavy chandeliers</li>
+                                <li>Hung variable ceiling fans</li>
+                                <li>Wired smart home dimmers</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 17 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Heavy Wall & Art Mounting</h3>
+                            <p>Secure structural stud anchoring for heavy interior accents.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Anchored massive mirrors</li>
+                                <li>Delicate family galleries</li>
+                                <li>Floating wood bookshelves</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 18 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Precision TV Structural Mounting</h3>
+                            <p>Flat screen mounting with hidden structural wire routing styles.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Full-motion articulating mounts</li>
+                                <li>Solid timber stud tracking</li>
+                                <li>Low-voltage hidden cabling</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 19 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Flat-Pack Furniture Assembly</h3>
+                            <p>Taking the headache out of building complicated boxed furniture.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Complex home office desks</li>
+                                <li>Multi-piece master beds</li>
+                                <li>Tall modular storage racks</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Card 20 -->
+                <div class="flip-card">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>Storage Expansion & Closets</h3>
+                            <p>Maximizing your existing square footage with smart layouts.</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <h4>Completed Projects</h4>
+                            <ul>
+                                <li>Custom wood walk-in pantries</li>
+                                <li>Wire and wood shelf systems</li>
+                                <li>Utility laundry room setups</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
-    </section>
+    </main>
+    <!-- 📞 PAGE PANEL 4: CONTACT & AREA MAPPING -->
+    <main class="page-view" id="contact">
+        <div class="section-container">
+            <h2 class="section-title">Start Your Project Today with <span class="spotlight-text">Noah</span></h2>
+            <div class="contact-layout">
+                <div class="contact-info-plate">
+                    <p class="about-text">Ready to get your home improvement project scheduled? Click below to call Noah directly for a transparent estimate. We proudly serve <strong>Cañon City, Florence, Penrose, Wetmore</strong>, and all surrounding areas across Fremont County.</p>
+                    
+                    <a href="tel:7194291602" class="contact-link-block hammer-btn-target">
+                        <span class="hammer-icon">🔨</span> Click to Call: 719-429-1602
+                    </a>
+                    
+                    <div style="margin-top: 25px; background: var(--interface-light); padding: 20px; border-radius: 8px; border-left: 5px solid var(--foundation-dark);">
+                        <p style="font-weight: 700; margin-bottom: 5px; color: var(--foundation-dark); font-size: 1.1rem;">📅 Service Window Availability</p>
+                        <p style="font-size: 1.05rem; color: #444444; margin-bottom: 15px;">Monday – Saturday: 7:00 AM – 6:00 PM<br>Sunday: Closed for Family Day</p>
+                        
+                        <p style="font-weight: 700; margin-bottom: 5px; color: var(--foundation-dark); font-size: 1.1rem;">🛡️ Safety Standards</p>
+                        <p style="font-size: 1.05rem; color: #444444;">Fully Licensed & General Liability Insured across the State of Colorado.</p>
+                    </div>
+                </div>
+                
+                <div class="map-wrapper">
+                    <iframe src="https://google.com" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+                </div>
+            </div>
+        </div>
+    </main>
 
     <footer>
-        <p>&copy; 2026 Schmitz Home Improvement. All Rights Reserved. | Cañon City, CO | Fully Licensed & Experienced</p>
+        <p>&copy; 2026 Schmitz Home Improvement. All Rights Reserved. | Cañon City, CO | Professional Remodeling & Handyman Services</p>
     </footer>
 
     <script>
         document.addEventListener("DOMContentLoaded", () => {
-            // Locate all button elements bound to the mechanical hammer animation
+            
+            // --- 🖥️ TAB ROUTER SYSTEM ---
+            const navLinks = document.querySelectorAll('header nav a, .route-trigger');
+            const pageViews = document.querySelectorAll('.page-view');
+
+            function navigateToTab(targetId) {
+                pageViews.forEach(view => view.classList.remove('active'));
+                
+                const selectedView = document.getElementById(targetId);
+                if (selectedView) {
+                    selectedView.classList.add('active');
+                }
+
+                navLinks.forEach(link => {
+                    link.classList.remove('active-nav-link');
+                    if (link.getAttribute('href') === `#${targetId}`) {
+                        link.classList.add('active-nav-link');
+                    }
+                });
+
+                window.scrollTo({ top: 0, behavior: 'instant' });
+            }
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    const href = link.getAttribute('href');
+                    if (href && href.startsWith('#')) {
+                        e.preventDefault();
+                        const targetPageId = href.substring(1);
+                        navigateToTab(targetPageId);
+                    }
+                });
+            });
+
+
+            // --- 🎛️ SCROLL TRACKING AUTOMATION (HEADER SLIDE FADE) ---
+            const globalHeader = document.querySelector('header');
+            let lastScrollPosition = 0;
+            
+            window.addEventListener('scroll', () => {
+                let currentScrollOffset = window.scrollY;
+                
+                if (currentScrollOffset > 80) {
+                    // Smoothly slide out and fade text menu header when reading
+                    globalHeader.style.opacity = '0.0';
+                    globalHeader.style.transform = 'translateY(-100%)';
+                    globalHeader.style.pointerEvents = 'none';
+                } else {
+                    // Bring full control panels back into high opacity view at page top
+                    globalHeader.style.opacity = '1';
+                    globalHeader.style.transform = 'translateY(0)';
+                    globalHeader.style.pointerEvents = 'auto';
+                }
+                lastScrollPosition = currentScrollOffset;
+            });
+
+
+            // --- 🔨 VIEWPORT OBSERVER MECHANICAL HAMMER CODE ---
             const actionHammerButtons = document.querySelectorAll('.hammer-btn-target');
             
-            // Build a smart viewport intersection watcher
             const hammerObserver = new IntersectionObserver((entries) => {
                 entries.forEach(entry => {
                     if (entry.isIntersecting) {
-                        // The moment the button enters the screen view, run the hammer swing engine
                         entry.target.classList.add('active-swing');
                     } else {
-                        // Battery Saver Mode: Instantly pause animations when out of view
                         entry.target.classList.remove('active-swing');
                     }
                 });
             }, {
-                threshold: 0.1 // Triggers immediately as soon as 10% of the button frame peeks onto screen
+                threshold: 0.1
             });
 
             actionHammerButtons.forEach(button => {
